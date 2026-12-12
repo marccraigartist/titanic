@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102637">
+<title>RMS Titanic · MARC CRAIG ARTIST</title>
+<meta name="author" content="MARC CRAIG ARTIST">
+<meta name="description" content="Walk through 11 levels of RMS Titanic and follow the sinking in real time. An interactive 3D reconstruction by Marc Craig.">
+<meta property="og:title" content="RMS Titanic · MARC CRAIG ARTIST">
+<meta property="og:description" content="Explore the ship from the bridge to the engine rooms in an interactive 3D reconstruction by Marc Craig.">
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 28'%3E%3Cpath fill='%23b52829' d='M1 1H43L30 14 43 27H1Z'/%3E%3Cpath fill='white' d='M16 3 23 23 6 11H26L9 23Z'/%3E%3C/svg%3E">
+</head>
+<body>
+<main>
+<canvas id="world" aria-label="Interactive 3D reconstruction of RMS Titanic"></canvas>
+<div id="vignette"></div>
+<header>
+<div class="wordmark">
+<svg viewBox="0 0 54 36" role="img" aria-label="White Star Line"><path fill="#b3292b" d="M1 1 Q14 -2 27 2 T53 3 L39 18 53 32 Q40 36 27 33 T1 32Z"/><path fill="#fffdf2" d="M20 5 23.1 14 33 14 25 20 28 29 20 23.5 12 29 15 20 7 14 17 14Z"/></svg>
+<div><h1><small>RMS</small> TITANIC</h1><div id="dateline">NORTH ATLANTIC <b>·</b> <span id="date">14 APRIL 1912</span></div></div>
+</div>
+<button id="artist" aria-haspopup="dialog" aria-label="Connect with Marc Craig Artist" title="Connect with Marc Craig Artist">MARC CRAIG ARTIST<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="tools">
+<button id="light" data-icon="sun" aria-label="Change lighting" title="Change lighting"></button>
+<button id="sound" data-icon="mute" aria-label="Enable sound" title="Sound"></button>
+<button id="help" data-icon="info" aria-label="Controls, artist and sources" title="Controls, artist and sources"></button>
+<button id="full" data-icon="full" aria-label="Full screen" title="Full screen"></button>
+</div>
+</header>
+<div id="loading"><div class="spinner"></div><span>Preparing the ship…</span></div>
+<div id="toast" role="status" hidden></div>
+<div id="camera" class="glass">
+<button data-icon="camera" id="views" aria-label="Camera views" title="Camera views"></button>
+<button data-icon="plus" id="closer" title="Zoom in" aria-label="Zoom in"></button>
+<button data-icon="minus" id="farther" title="Zoom out" aria-label="Zoom out"></button>
+<button data-icon="focus" id="reset" title="Reset view" aria-label="Reset view"></button>
+</div>
+<div id="compass" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#0616256b" stroke="#fff9" stroke-width=".8"/><circle cx="50" cy="50" r="42" fill="none" stroke="#fff8" stroke-width="4" stroke-dasharray=".8 4.7"/><g id="compassRose"></g><path fill="#efd393" d="M50 21 54 52 50 48 46 52Z"/><path fill="#fff" d="M50 77 54 52 50 48 46 52Z"/><circle cx="50" cy="50" r="4" stroke="#ffe3a0" fill="#102530"/></svg></div>
+<div id="location" hidden class="glass"><button id="up" title="Deck above" aria-label="Deck above" data-icon="up"></button><button id="here"><span id="where"></span><strong id="room"></strong></button><button id="down" title="Deck below" aria-label="Deck below" data-icon="down"></button></div>
+<button id="navigator" hidden aria-label="Toggle walking map" class="glass"><canvas id="local" width="420" height="300"></canvas><span>Map</span></button>
+<div id="stick" hidden><div id="knob"></div></div>
+<div id="dock">
+<div id="steps" class="glass" hidden></div>
+<div id="hint"></div>
+<section id="timebar" class="glass" hidden>
+<div id="line1"><button id="pause" aria-label="Pause timeline" data-icon="pause"></button><time id="clock">23:40:00</time><div id="event"></div><button id="speed">1×</button><button id="stop" aria-label="End simulation" data-icon="close" title="End simulation"></button></div>
+<input type="range" min="0" max="9600" step="1" value="0" id="scrub" aria-label="Seconds since the collision">
+</section>
+<nav class="glass">
+<button id="ext" data-icon="ship" class="selected">Exterior</button>
+<button id="board" data-icon="walk">Walk aboard</button>
+<button id="map" data-icon="map">Deck plans</button>
+<i></i>
+<button id="sink" data-icon="waves">The sinking</button>
+</nav>
+</div>
+</main>
+<dialog id="panel">
+<button id="dismiss" data-icon="close" aria-label="Close"></button>
+<div id="panelContent"></div>
+</dialog>
+<template id="artistLinks">
+<section class="contact" aria-label="Connect with Marc Craig">
+<div class="kicker">Connect with the artist</div>
+<h2>MARC CRAIG ARTIST</h2>
+<div class="contactLinks">
+<a href="https://itvoids.com/" rel="noopener noreferrer" target="_blank"><span>Website</span>itvoids.com</a>
+<a href="https://marccraig.co.uk/" rel="noopener noreferrer" target="_blank"><span>Website</span>marccraig.co.uk</a>
+<a href="https://www.instagram.com/itvoids/" rel="noopener noreferrer" target="_blank"><span>Instagram</span>@itvoids</a>
+<a href="https://www.instagram.com/creativethinkin/" rel="noopener noreferrer" target="_blank"><span>Instagram</span>@creativethinkin</a>
+</div>
+</section>
+</template>
+<script type="module" src="./app.js"></script>
+</body></html>
